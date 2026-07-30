@@ -27,7 +27,7 @@ export default function MessageList({ messages, user, typingUsers, roomName }: P
     const el = scrollRef.current;
     if (!el) return;
     const distance = el.scrollHeight - el.scrollTop - el.clientHeight;
-    setAtBottom(distance < 120);
+    setAtBottom(distance < 100);
   };
 
   const scrollToBottom = () => {

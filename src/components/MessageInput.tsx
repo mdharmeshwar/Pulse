@@ -91,6 +91,22 @@ export default function MessageInput({ onSend, onTyping, disabled }: Props) {
 
         <motion.div
           whileFocus={{ scale: 1.005 }}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            const file = e.dataTransfer.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              setFileAttachment({
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                url: reader.result as string,
+              });
+            };
+            reader.readAsDataURL(file);
+          }}
           className="flex flex-col rounded-2xl glass p-2 transition-all focus-within:border-brand-400/40"
         >
           <AnimatePresence>

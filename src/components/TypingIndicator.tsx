@@ -14,7 +14,7 @@ export default function TypingIndicator({ users }: Props) {
       ? `${users[0].username} is typing`
       : users.length === 2
         ? `${users[0].username} and ${users[1].username} are typing`
-        : `${users.length} people are typing`;
+        : `${users.length} members are typing`;
 
   return (
     <AnimatePresence>

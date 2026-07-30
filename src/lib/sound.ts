@@ -14,7 +14,7 @@ export function playMessageSound() {
   const audio = getCtx();
   if (!audio) return;
   if (audio.state === 'suspended') {
-    void audio.resume();
+    void audio.resume().catch(() => {});
   }
 
   const now = audio.currentTime;

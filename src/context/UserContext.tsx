@@ -12,7 +12,7 @@ export const UserContext = createContext<UserContextValue | undefined>(undefined
 
 function loadUser(): User | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
     return raw ? (JSON.parse(raw) as User) : null;
   } catch {
     return null;

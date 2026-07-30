@@ -86,7 +86,7 @@ export default function AvatarFace({ style, skin, hair }: Props) {
   const isBald = style === 'm-bald';
 
   return (
-    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="100%" height="100%">
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="100%" height="100%" shapeRendering="geometricPrecision">
       {style === 'f-long' && <FLongHair hair={hair} />}
       {style === 'f-curly' && <FCurlyHair hair={hair} />}
       {style === 'f-bun' && <FBunHair hair={hair} />}
